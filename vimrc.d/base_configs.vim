@@ -3,8 +3,8 @@
 " *==================================*
 
 set belloff=all                                         " Disable all bell sounds (error, visual, and audio)
+filetype plugin indent on                               " Load filetype plugins before syntax highlighting (required by csv.vim).
 syntax on                                               " Enable syntax highlighting
-filetype plugin indent on                               " Filetype detection[ON] plugin[ON] indent[ON].This command will use indentation scripts located in the indent folder of your vim installation.
 silent! packadd matchit                                " Built-in % matching for language block keywords.
 
 set conceallevel=0                                      " always show syntax for concealable text
@@ -41,5 +41,7 @@ set textwidth=0                                         " Controls the wrap widt
 set wildignore+=*Zend*,.git,*bundles*                   " Wildmenu ignores these directories and patterns
 set wildmenu                                            " Make use of the status line to show possible completions of command line commands, file names, and more. Allows to cycle forward and backward though the list. This is called the wild menu.
 set wildmode=list:longest                               " On the first tab: a list of completions will be shown and the command will be completed to the longest common command
-set pumborder                                           " Show border around popup completion menu
+if exists('+pumborder')
+  set pumborder=single                                  " Show a border around the popup completion menu.
+endif
 " set lazyredraw                                          " Don't redraw during macro execution
