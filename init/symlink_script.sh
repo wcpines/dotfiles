@@ -11,7 +11,7 @@ set -euo pipefail
 dir="$HOME/dotfiles"
 olddir="$HOME/dotfiles_old"
 files="bashrc vimrc ctags gitignore ignore iex.exs psqlrc starship.toml ideavimrc"
-config_dirs="ghostty karabiner"
+config_dirs="karabiner"
 config_files="mise.toml"
 backup_timestamp="$(date +%Y%m%d%H%M%S)"
 
@@ -69,3 +69,6 @@ for config_file in $config_files; do
 	mkdir -p "$HOME/.config/${config_file%.toml}"
 	symlink_if_needed "$dir/$config_file" "$HOME/.config/${config_file%.toml}/config.toml"
 done
+
+mkdir -p "$HOME/.config/rex"
+symlink_if_needed "$dir/rex/init.lua" "$HOME/.config/rex/init.lua"

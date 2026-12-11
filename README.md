@@ -27,6 +27,13 @@ Use the Karabiner-Elements app to edit the configuration.
 Then review and commit the changes in this repository.
 Karabiner automatic backups are local recovery files and are not tracked.
 
+### Rex
+
+The link script links `rex/init.lua` to `~/.config/rex/init.lua`.
+Run `rex config check` to check your changes.
+Then run `rex config reload` to apply them.
+The Mac app preferences are not tracked.
+
 ### Rectangle
 
 The `rectangle/RectangleConfig.json` file is the tracked Rectangle configuration.
