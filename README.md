@@ -27,12 +27,53 @@ Use the Karabiner-Elements app to edit the configuration.
 Then review and commit the changes in this repository.
 Karabiner automatic backups are local recovery files and are not tracked.
 
+### Update an existing Mac
+
+```sh
+git -C "$HOME/dotfiles" pull --ff-only
+bash "$HOME/dotfiles/init/symlink_script.sh"
+brew bundle install --no-upgrade --file="$HOME/Brewfile"
+mise install
+```
+
+If an existing file is in the way, the link script moves it to `~/dotfiles_old/`.
+Run `brew bundle cleanup --file="$HOME/Brewfile"` without `--force` to see what is installed but not listed. The Brewfile is not a complete list of installed apps.
+
+If `docker compose version` fails and there is no existing plugin at the destination, link the Homebrew plugin:
+
+```sh
+mkdir -p "$HOME/.docker/cli-plugins"
+ln -s "$(brew --prefix docker-compose)/bin/docker-compose" "$HOME/.docker/cli-plugins/docker-compose"
+```
+
 ### Rex
 
+Install Rex from the [Rex download page](https://www.superlogical.com/rex/docs/installation).
+The Brewfile installs `terminal-browser`, not Rex.
+
 The link script links `rex/init.lua` to `~/.config/rex/init.lua`.
-Run `rex config check` to check your changes.
-Then run `rex config reload` to apply them.
-The Mac app preferences are not tracked.
+This file sets the shared keyboard shortcuts on the machine running the Rex server.
+Run `rex config check` to check it.
+Then run `rex config reload` to apply it.
+
+The [Rex Mac Settings reference](https://www.superlogical.com/rex/docs/reference/mac-settings) does not document an export or sync option for the full Mac app settings.
+To copy the selected appearance, layout, and font settings in this repo, quit Rex and run:
+
+```sh
+bash "$HOME/dotfiles/rex/apply-mac-preferences.sh"
+```
+
+Open Rex again after the script finishes.
+The script overwrites only the settings it lists.
+It uses internal preference keys, which may change in a Rex update.
+If you edit one of those settings in Rex, update the script to share the change.
+Do not copy the full preference file. It also contains device state.
+
+Set up the following in the app on each Mac:
+
+- Import custom color palettes under **Settings > Themes > Import Theme**. Select the light and dark palettes there.
+- Enable coding agent integration under **Settings > Integrations > Coding Agents** if you want Rex to install its skill and hooks.
+- Set up permissions and remote hosts only as needed.
 
 ### Rectangle
 

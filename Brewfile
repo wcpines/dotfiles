@@ -64,6 +64,8 @@ brew "deno"
 brew "direnv"
 # Pack, ship and run any application as a lightweight container
 brew "docker"
+# Run applications that use multiple Docker containers
+brew "docker-compose"
 # Text processing system for reStructuredText
 brew "docutils"
 # Spellchecker wrapping library
@@ -128,6 +130,8 @@ brew "pillow"
 brew "qpdf"
 # Convert images to PDF via direct JPEG inclusion
 brew "img2pdf"
+# Command-line client for Jira
+brew "jira-cli"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Handy way to save and run project-specific commands
@@ -273,8 +277,6 @@ cask "datagrip"
 cask "flux-app"
 cask "font-fira-code-nerd-font"
 cask "font-hack-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
 # Keyboard shortcuts for every button on your screen
 cask "homerow"
 # Keyboard customiser
@@ -293,6 +295,8 @@ cask "rectangle"
 cask "session-manager-plugin"
 # Command-line client for connecting to Snowflake
 cask "snowflake-snowsql"
+# Shared browser for live work in Rex
+cask "terminal-browser"
 # Client for the Tresorit cloud storage service
 cask "tresorit"
 mas "InYourFace", id: 1476964367

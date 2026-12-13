@@ -58,6 +58,7 @@ echo "...done"
 for file in $files; do
 	symlink_if_needed "$dir/$file" "$HOME/.$file"
 done
+symlink_if_needed "$dir/Brewfile" "$HOME/Brewfile"
 
 # Symlink app configs that live under ~/.config instead of directly in ~.
 mkdir -p "$HOME/.config"
