@@ -254,7 +254,7 @@ brew "datadog-labs/pack/pup"
 brew "prettierd"
 # Terraform
 brew "hashicorp/tap/terraform"
-# Hoop allows acessing any infra-structure resource easily and secure.
+# Hoop allows accessing any infra-structure resource easily and secure.
 brew "hoophq/brew/hoop"
 # Localstack cli packaged using pyinstaller
 brew "localstack/tap/localstack-cli", trusted: true

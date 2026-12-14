@@ -33,10 +33,6 @@ install_homebrew() {
 
 install_homebrew
 
-if [[ "${SHELL:-}" != "/bin/bash" ]]; then
-	chsh -s /bin/bash
-fi
-
 if [[ -d "$DOTFILES_DIR/.git" ]]; then
 	echo "Updating existing dotfiles checkout"
 	git -C "$DOTFILES_DIR" pull --ff-only
@@ -57,6 +53,9 @@ bash "$DOTFILES_DIR/init/symlink_script.sh"
 
 echo "Installing apps and tools from Brewfile"
 brew bundle --verbose --file="$DOTFILES_DIR/Brewfile"
+
+echo "Setting Homebrew Bash as the macOS login shell"
+bash "$DOTFILES_DIR/init/set-login-shell.sh"
 
 echo "Preparing Rectangle configuration"
 bash "$DOTFILES_DIR/init/prepare_rectangle_config.sh"

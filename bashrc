@@ -45,3 +45,6 @@ if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init bash
 
 [ -s "$HOME/.scm_breeze/scm_breeze.sh" ] && source "$HOME/.scm_breeze/scm_breeze.sh"
 
+
+# Pi
+export PATH="$HOME/.local/bin:$PATH"

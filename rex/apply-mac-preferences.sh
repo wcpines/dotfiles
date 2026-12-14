@@ -13,7 +13,7 @@ fi
 
 # Write only portable display settings. Leave custom themes and device state alone.
 domain=com.superlogical.rex
-defaults write "$domain" Workspace.appearance -string dark
+defaults write "$domain" Workspace.appearance -string system
 defaults write "$domain" Workspace.interfaceStyle -string useTheme
 defaults write "$domain" Workspace.sidebarCollapsed -bool false
 defaults write "$domain" Workspace.sidebarPosition -string left

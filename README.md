@@ -14,7 +14,7 @@ In this repo there are a few configs I use across machines, a set of macos setti
    device. 1Password does not need to be installed first.
 
 4. The script installs the Brewfile, links the dotfiles, installs the global
-   Mise tools, and applies the macOS defaults.
+   Mise tools, sets Homebrew Bash as the login shell, and applies the macOS defaults.
 
 5. Restart the Mac to apply all macOS settings.
 
@@ -33,6 +33,7 @@ Karabiner automatic backups are local recovery files and are not tracked.
 git -C "$HOME/dotfiles" pull --ff-only
 bash "$HOME/dotfiles/init/symlink_script.sh"
 brew bundle install --no-upgrade --file="$HOME/Brewfile"
+bash "$HOME/dotfiles/init/set-login-shell.sh"
 mise install
 ```
 
@@ -50,6 +51,8 @@ ln -s "$(brew --prefix docker-compose)/bin/docker-compose" "$HOME/.docker/cli-pl
 
 Install Rex from the [Rex download page](https://www.superlogical.com/rex/docs/installation).
 The Brewfile installs `terminal-browser`, not Rex.
+In **Settings > Terminal > Shell**, leave **Startup command** empty so Rex uses the macOS login shell.
+After setup, open a new Rex tab and run `echo "$BASH_VERSION"` to check that it uses Homebrew Bash.
 
 The link script links `rex/init.lua` to `~/.config/rex/init.lua`.
 This file sets the shared keyboard shortcuts on the machine running the Rex server.
@@ -71,7 +74,8 @@ Do not copy the full preference file. It also contains device state.
 
 Set up the following in the app on each Mac:
 
-- Import custom color palettes under **Settings > Themes > Import Theme**. Select the light and dark palettes there.
+- Import the palettes from `~/dotfiles/rex/themes/` under **Settings > Themes > Import Theme**. To match Pi's default theme pair, select **Solarized Light** under **Light Mode** and **Solarized Dark** under **Dark Mode** after importing.
+- To preserve Pi's text colors, turn off **Force Theme Palette for Text** under **Settings > Terminal > Colors**. Rex can turn this on when you import a palette.
 - Enable coding agent integration under **Settings > Integrations > Coding Agents** if you want Rex to install its skill and hooks.
 - Set up permissions and remote hosts only as needed.
 
